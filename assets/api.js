@@ -33,12 +33,22 @@ async function apiFetch(endpoint, options = {}) {
 
     try {
         const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
-        const data = await res.json();
+
+        let data = {};
+        const contentType = res.headers.get("content-type");
+        if (contentType && contentType.includes("application/json")) {
+            data = await res.json();
+        } else {
+            // Handle non-JSON (e.g. 404 or 500 HTML error pages)
+            throw { status: res.status, message: `Server error (${res.status}). Please try again later.` };
+        }
+
         if (!res.ok) throw { status: res.status, message: data.error || "Something went wrong." };
         return data;
     } catch (err) {
         if (err.status) throw err;
-        throw { status: 0, message: "Cannot reach server. Make sure Flask is running on port 5000." };
+        console.error("Fetch error:", err);
+        throw { status: 0, message: "Cannot reach server. Please check your connection." };
     }
 }
 

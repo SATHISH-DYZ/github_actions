@@ -9,6 +9,9 @@ function getAuthState() {
 }
 
 function buildNav(activePage) {
+  const root = document.getElementById('nav-root');
+  if (!root) return;
+
   const user = getAuthState();
   const isIndex = activePage === 'index.html' || activePage === '';
 
@@ -34,7 +37,7 @@ function buildNav(activePage) {
 
   const mobileLinksHTML = navLinks.map(l => `<a href="${l.href}">${l.label}</a>`).join('');
 
-  document.getElementById('nav-root').innerHTML = `
+  root.innerHTML = `
     <nav class="nav">
       <a href="index.html" class="nav-logo">
         <div class="nav-logo-mark">N</div>
@@ -52,15 +55,16 @@ function buildNav(activePage) {
       ${mobileLinksHTML}
       <hr style="border:none;border-top:1px solid var(--border)"/>
       ${user
-        ? `<a href="dashboard.html">Dashboard</a><a href="#" onclick="logout()">Logout</a>`
-        : `<a href="login.html">Log in</a><a href="signup.html">Get Started →</a>`
-      }
+      ? `<a href="dashboard.html">Dashboard</a><a href="#" onclick="logout()">Logout</a>`
+      : `<a href="login.html">Log in</a><a href="signup.html">Get Started →</a>`
+    }
     </div>
   `;
 }
 
 function toggleMobile() {
-  document.getElementById('mobileMenu').classList.toggle('open');
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('open');
 }
 
 // ── Auth helpers ────────────────────────────────────
@@ -124,7 +128,7 @@ function buildFooter() {
           </div>
           <p class="footer-desc">Modern learning infrastructure for educators and learners worldwide. Build skills, track progress, grow faster.</p>
           <div style="margin-top:1.5rem;display:flex;gap:0.75rem;">
-            ${['𝕏','in','▶','⬤'].map(s=>`<a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.8rem;text-decoration:none;">${s}</a>`).join('')}
+            ${['𝕏', 'in', '▶', '⬤'].map(s => `<a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.8rem;text-decoration:none;">${s}</a>`).join('')}
           </div>
         </div>
         <div class="footer-col">
@@ -173,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Counter trigger
   const counterEls = document.querySelectorAll('[data-count]');
   const counterIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterIO.unobserve(e.target); }});
+    entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterIO.unobserve(e.target); } });
   });
   counterEls.forEach(el => counterIO.observe(el));
 });
