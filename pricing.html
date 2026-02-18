@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing — NexLearn</title>
+    <link rel="stylesheet" href="assets/shared.css" />
+    <style>
+      .pricing-hero {
+        padding: 5rem 2rem 3rem;
+        text-align: center;
+      }
+      .pricing-hero h1 {
+        max-width: 600px;
+        margin: 0.75rem auto 1rem;
+      }
+
+      .billing-toggle {
+        display: inline-flex;
+        gap: 0;
+        margin: 0 auto 3rem;
+        background: var(--paper-warm);
+        border: 1.5px solid var(--border);
+        border-radius: 50px;
+        padding: 4px;
+      }
+      .toggle-opt {
+        padding: 0.55rem 1.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: var(--transition);
+        color: var(--ink-muted);
+      }
+      .toggle-opt.active {
+        background: var(--ink);
+        color: #fff;
+      }
+      .save-badge {
+        display: inline-block;
+        padding: 0.1rem 0.5rem;
+        background: var(--teal-soft);
+        color: var(--teal);
+        font-size: 0.7rem;
+        font-weight: 700;
+        border-radius: 50px;
+        margin-left: 0.4rem;
+      }
+
+      .pricing-grid {
+        max-width: 1050px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .plan-card {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+      }
+      .plan-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-4px);
+      }
+      .plan-card.popular {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+        transform: scale(1.04);
+      }
+      .plan-card.popular:hover {
+        transform: scale(1.04) translateY(-4px);
+      }
+      .popular-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        border-radius: 50px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        align-self: flex-start;
+      }
+      .plan-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-muted);
+        margin-bottom: 0.5rem;
+      }
+      .plan-card.popular .plan-name {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .plan-price {
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+      }
+      .plan-period {
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+        margin-bottom: 1.25rem;
+      }
+      .plan-card.popular .plan-period {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .plan-desc {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+      .plan-card.popular .plan-desc {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .plan-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+      }
+      .plan-card.popular .plan-divider {
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+      .plan-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        flex: 1;
+        margin-bottom: 2rem;
+      }
+      .plan-features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .plan-card.popular .plan-features li {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .pf-icon {
+        color: var(--teal);
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .plan-card.popular .pf-icon {
+        color: #4fe0cc;
+      }
+      .pf-muted {
+        color: var(--ink-muted);
+      }
+      .plan-card.popular .pf-muted {
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .plan-cta {
+        display: block;
+        text-align: center;
+        padding: 0.9rem;
+        border-radius: var(--radius-sm);
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+        font-family: var(--font-body);
+        border: none;
+      }
+      .plan-card:not(.popular) .plan-cta {
+        background: var(--ink);
+        color: #fff;
+      }
+      .plan-card:not(.popular) .plan-cta:hover {
+        background: var(--accent);
+      }
+      .plan-card.popular .plan-cta {
+        background: var(--accent);
+        color: #fff;
+      }
+      .plan-card.popular .plan-cta:hover {
+        background: var(--accent-hover);
+      }
+
+      /* FAQ */
+      .faq-list {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+      }
+      .faq-q {
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        background: #fff;
+      }
+      .faq-q:hover {
+        background: var(--paper-warm);
+      }
+      .faq-arrow {
+        transition: transform 0.25s;
+        font-size: 0.75rem;
+      }
+      .faq-item.open .faq-arrow {
+        transform: rotate(180deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.35s ease,
+          padding 0.25s;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        line-height: 1.7;
+        background: #fff;
+      }
+      .faq-item.open .faq-a {
+        max-height: 300px;
+        padding: 0 1.5rem 1.5rem;
+      }
+
+      @media (max-width: 850px) {
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 420px;
+        }
+        .plan-card.popular {
+          transform: scale(1);
+        }
+        .plan-card.popular:hover {
+          transform: translateY(-4px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-root"></div>
+    <div id="toast"></div>
+
+    <div class="page">
+      <div class="pricing-hero">
+        <!-- <span class="section-tag">Simple pricing</span> -->
+        <h1 class="display-h1">
+          Invest in Your<br /><em
+            style="font-style: italic; color: var(--accent)"
+            >Future</em
+          >
+        </h1>
+        <p class="lead" style="margin: 0 auto 2rem">
+          No hidden fees. Cancel anytime. Every plan includes a 7-day free
+          trial.
+        </p>
+        <div style="display: flex; justify-content: center">
+          <div class="billing-toggle">
+            <span
+              class="toggle-opt active"
+              id="monthly-toggle"
+              onclick="setBilling('monthly')"
+              >Monthly</span
+            >
+            <span
+              class="toggle-opt"
+              id="annual-toggle"
+              onclick="setBilling('annual')"
+              >Annual <span class="save-badge">Save 30%</span></span
+            >
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top: 0">
+        <div class="container">
+          <div class="pricing-grid">
+            <!-- Starter -->
+            <div class="plan-card animate">
+              <div class="plan-name">Starter</div>
+              <div class="plan-price" id="price-starter">No Cost</div>
+              <div class="plan-period">Free forever</div>
+              <div class="plan-desc">
+                Perfect for exploring NexLearn and taking your first steps into
+                online learning.
+              </div>
+              <hr class="plan-divider" />
+              <ul class="plan-features">
+                <li><span class="pf-icon">✓</span>Access to 50 free courses</li>
+                <li><span class="pf-icon">✓</span>Basic progress tracking</li>
+                <li><span class="pf-icon">✓</span>Community forum access</li>
+                <li><span class="pf-icon">✓</span>Mobile app access</li>
+                <li>
+                  <span class="pf-muted pf-icon">·</span
+                  ><span class="pf-muted">No certificates</span>
+                </li>
+                <li>
+                  <span class="pf-muted pf-icon">·</span
+                  ><span class="pf-muted">No live sessions</span>
+                </li>
+              </ul>
+              <a href="signup.html" class="plan-cta">Get Started Free</a>
+            </div>
+
+            <!-- Pro (popular) -->
+            <div class="plan-card popular animate delay-1">
+              <span class="popular-badge">Most Popular</span>
+              <div class="plan-name">Pro</div>
+              <div class="plan-price" id="price-pro">Rs.999</div>
+              <div class="plan-period" id="period-pro">per month</div>
+              <div class="plan-desc">
+                Everything a serious learner needs to advance their career fast.
+              </div>
+              <hr class="plan-divider" />
+              <ul class="plan-features">
+                <li>
+                  <span class="pf-icon">✓</span>Full access to 50+ courses
+                </li>
+                <li><span class="pf-icon">✓</span>AI-powered learning paths</li>
+                <li><span class="pf-icon">✓</span>Verified certificates</li>
+                <li>
+                  <span class="pf-icon">✓</span>Live Q&A sessions (4/month)
+                </li>
+                <li><span class="pf-icon">✓</span>Offline downloads</li>
+                <li><span class="pf-icon">✓</span>Priority support</li>
+              </ul>
+              <a href="signup.html" class="plan-cta">Start Free Trial →</a>
+            </div>
+
+            <!-- Team -->
+            <div class="plan-card animate delay-2">
+              <div class="plan-name">Team</div>
+              <div class="plan-price" id="price-team">Rs.9999</div>
+              <div class="plan-period" id="period-team">per year</div>
+              <div class="plan-desc">
+                Scale learning across your organization with advanced admin
+                tools and reporting.
+              </div>
+              <hr class="plan-divider" />
+              <ul class="plan-features">
+                <li><span class="pf-icon">✓</span>Everything in Pro</li>
+                <li>
+                  <span class="pf-icon">✓</span>Team dashboard & analytics
+                </li>
+                <li><span class="pf-icon">✓</span>Custom learning paths</li>
+                <li><span class="pf-icon">✓</span>Unlimited live sessions</li>
+                <li><span class="pf-icon">✓</span>SSO & SCIM provisioning</li>
+                <li><span class="pf-icon">✓</span>Dedicated account manager</li>
+              </ul>
+              <a href="contact.html" class="plan-cta">Talk to Sales</a>
+            </div>
+          </div>
+
+          <!-- Enterprise row -->
+          <div
+            style="
+              max-width: 1050px;
+              margin: 1.5rem auto 0;
+              background: var(--paper-warm);
+              border: 1.5px solid var(--border);
+              border-radius: var(--radius);
+              padding: 2rem 2.5rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 1.5rem;
+            "
+            class="animate"
+          >
+            <div>
+              <div
+                style="
+                  font-weight: 700;
+                  font-size: 1.1rem;
+                  font-family: var(--font-display);
+                "
+              >
+                Enterprise — Custom Pricing
+              </div>
+              <div
+                style="
+                  font-size: 0.9rem;
+                  color: var(--ink-muted);
+                  margin-top: 0.3rem;
+                "
+              >
+                Unlimited seats, custom content, SLA, white-labeling, and
+                dedicated CSM support for large organizations.
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-dark">Contact Sales →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section
+        class="section section-center"
+        style="background: var(--paper-warm)"
+      >
+        <div class="container">
+          <span class="section-tag">Common questions</span>
+          <h2 class="display-h2" style="margin-bottom: 3rem">Pricing FAQs</h2>
+          <div class="faq-list">
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q">
+                Can I switch plans later? <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">
+                Yes, you can upgrade or downgrade your plan at any time. Changes
+                take effect immediately and any unused portion is prorated.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q">
+                Is there a free trial? <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">
+                All paid plans include a 7-day free trial. No credit card
+                required to start. If you decide not to continue, simply cancel
+                before the trial ends.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q">
+                What payment methods do you accept?
+                <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">
+                We accept all major credit and debit cards (Visa, Mastercard,
+                Amex), PayPal, and bank transfers for annual enterprise
+                contracts.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q">
+                Do certificates expire? <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">
+                No. Certificates issued by NexLearn are permanent and
+                blockchain-verified. They remain valid and shareable even if you
+                cancel your subscription.
+              </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+              <div class="faq-q">
+                Can I get a refund? <span class="faq-arrow">▼</span>
+              </div>
+              <div class="faq-a">
+                We offer a full 30-day money-back guarantee on all paid plans.
+                No questions asked — just contact our support team.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="footer-root"></div>
+    <script src="assets/shared.js"></script>
+    <script>
+      let billing = "monthly";
+      function setBilling(type) {
+        billing = type;
+        document
+          .getElementById("monthly-toggle")
+          .classList.toggle("active", type === "monthly");
+        document
+          .getElementById("annual-toggle")
+          .classList.toggle("active", type === "annual");
+        document.getElementById("price-pro").textContent =
+          type === "annual" ? "Rs.999" : "Rs.999";
+        document.getElementById("period-pro").textContent =
+          type === "annual" ? "per month, billed annually" : "per month";
+        document.getElementById("price-team").textContent =
+          type === "annual" ? "Rs.9999" : "Rs.9999";
+        document.getElementById("period-team").textContent =
+          type === "annual"
+            ? "per month, billed annually (up to 10 seats)"
+            : "per month (up to 10 seats)";
+      }
+      function toggleFaq(el) {
+        const isOpen = el.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item")
+          .forEach((f) => f.classList.remove("open"));
+        if (!isOpen) el.classList.add("open");
+      }
+    </script>
+  </body>
+</html>

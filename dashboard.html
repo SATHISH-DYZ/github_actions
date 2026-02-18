@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — NexLearn</title>
+    <link rel="stylesheet" href="assets/shared.css" />
+    <style>
+      .db-layout {
+        display: flex;
+        min-height: calc(100vh - var(--nav-h));
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 260px;
+        background: var(--ink);
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem 0;
+        position: sticky;
+        top: var(--nav-h);
+        height: calc(100vh - var(--nav-h));
+        overflow-y: auto;
+      }
+      .sidebar-section-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0 1.5rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.7rem 1.5rem;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+        border: none;
+        background: none;
+        width: 100%;
+        text-align: left;
+      }
+      .sidebar-link:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+      .sidebar-link.active {
+        background: rgba(232, 80, 42, 0.15);
+        color: #fff;
+        border-right: 3px solid var(--accent);
+      }
+      .sidebar-link .icon {
+        font-size: 1.1rem;
+        width: 20px;
+        flex-shrink: 0;
+      }
+
+      /* Main content */
+      .db-main {
+        flex: 1;
+        padding: 2.5rem 3rem;
+        background: var(--paper);
+        overflow: auto;
+      }
+      .db-header {
+        margin-bottom: 2.5rem;
+      }
+      .db-greeting {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 900;
+      }
+      .db-sub {
+        font-size: 0.95rem;
+        color: var(--ink-muted);
+        margin-top: 0.25rem;
+      }
+
+      /* Stats row */
+      .db-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+      .db-stat {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: var(--transition);
+      }
+      .db-stat:hover {
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-2px);
+      }
+      .db-stat-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+      }
+      .db-stat-val {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+      .db-stat-label {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        margin-top: 0.3rem;
+      }
+      .db-stat-change {
+        font-size: 0.78rem;
+        color: var(--teal);
+        font-weight: 600;
+        margin-top: 0.4rem;
+      }
+
+      /* My courses */
+      .section-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+      }
+      .section-hd h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+      .my-courses {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
+      }
+      .course-progress-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        transition: var(--transition);
+      }
+      .course-progress-card:hover {
+        box-shadow: var(--shadow-sm);
+      }
+      .cpc-thumb {
+        width: 54px;
+        height: 54px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+      }
+      .cpc-info {
+        flex: 1;
+      }
+      .cpc-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 0.3rem;
+        line-height: 1.3;
+      }
+      .cpc-meta {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        margin-bottom: 0.75rem;
+      }
+      .progress-bar {
+        height: 6px;
+        background: var(--border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        background: var(--accent);
+        transition: width 1.2s ease;
+      }
+      .progress-text {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        margin-top: 0.35rem;
+        display: flex;
+        justify-content: space-between;
+      }
+      .resume-btn {
+        padding: 0.35rem 0.9rem;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        font-family: var(--font-body);
+      }
+      .resume-btn:hover {
+        background: var(--accent-hover);
+      }
+
+      /* Activity / Schedule */
+      .db-two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+      .db-widget {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+      }
+      .db-widget h4 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 1.25rem;
+      }
+
+      /* Activity list */
+      .activity-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+      .activity-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 5px;
+      }
+      .activity-text {
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        line-height: 1.4;
+      }
+      .activity-time {
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      /* Schedule */
+      .schedule-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .schedule-item:last-child {
+        border-bottom: none;
+      }
+      .schedule-time {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        min-width: 60px;
+      }
+      .schedule-content {
+        flex: 1;
+      }
+      .schedule-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .schedule-type {
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+      .schedule-badge {
+        padding: 0.2rem 0.5rem;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      /* Tabs */
+      .db-tabs {
+        display: none;
+      }
+      .db-tab-content {
+      }
+
+      @media (max-width: 1000px) {
+        .sidebar {
+          display: none;
+        }
+        .db-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .my-courses {
+          grid-template-columns: 1fr;
+        }
+        .db-two-col {
+          grid-template-columns: 1fr;
+        }
+        .db-main {
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-root"></div>
+    <div id="toast"></div>
+
+    <div class="page">
+      <div class="db-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div style="padding: 0 1.5rem; margin-bottom: 0.5rem">
+            <div
+              id="sidebar-user"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: var(--radius-sm);
+              "
+            >
+              <div
+                id="avatar"
+                style="
+                  width: 38px;
+                  height: 38px;
+                  border-radius: 50%;
+                  background: var(--accent);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-weight: 700;
+                  color: #fff;
+                  flex-shrink: 0;
+                "
+              ></div>
+              <div>
+                <div
+                  id="sidebar-name"
+                  style="font-size: 0.88rem; font-weight: 600; color: #fff"
+                ></div>
+                <div
+                  style="font-size: 0.74rem; color: rgba(255, 255, 255, 0.4)"
+                >
+                  Pro Plan
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-section-label">Main</div>
+          <a class="sidebar-link active" onclick="showSection('overview')"
+            ><span class="icon">🏠</span>Dashboard</a
+          >
+          <a class="sidebar-link" onclick="showSection('courses')"
+            ><span class="icon">📚</span>My Courses</a
+          >
+          <a class="sidebar-link" href="courses.html"
+            ><span class="icon">🔍</span>Browse Courses</a
+          >
+          <a class="sidebar-link" onclick="showSection('certificates')"
+            ><span class="icon">🏆</span>Certificates</a
+          >
+
+          <div class="sidebar-section-label">Learning</div>
+          <a class="sidebar-link" onclick="showSection('schedule')"
+            ><span class="icon">📅</span>Schedule</a
+          >
+          <a class="sidebar-link" onclick="showSection('quiz')"
+            ><span class="icon">📝</span>Quizzes</a
+          >
+          <a class="sidebar-link" onclick="showSection('notes')"
+            ><span class="icon">✏️</span>My Notes</a
+          >
+
+          <div class="sidebar-section-label">Account</div>
+          <a class="sidebar-link" onclick="showSection('profile')"
+            ><span class="icon">👤</span>Profile</a
+          >
+          <a class="sidebar-link" onclick="showSection('billing')"
+            ><span class="icon">💳</span>Billing</a
+          >
+          <a class="sidebar-link" onclick="showSection('settings')"
+            ><span class="icon">⚙️</span>Settings</a
+          >
+          <a class="sidebar-link" onclick="logout()" style="margin-top: auto"
+            ><span class="icon">🚪</span>Logout</a
+          >
+        </aside>
+
+        <!-- MAIN -->
+        <main class="db-main">
+          <div id="section-overview">
+            <div class="db-header">
+              <div class="db-greeting" id="greeting-text">Good morning 👋</div>
+              <div class="db-sub">Here's your learning overview for today.</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="db-stats">
+              <div class="db-stat animate">
+                <div class="db-stat-icon">📖</div>
+                <div class="db-stat-val" id="stat-enrolled">4</div>
+                <div class="db-stat-label">Courses Enrolled</div>
+                <div class="db-stat-change">↑ 1 this month</div>
+              </div>
+              <div class="db-stat animate delay-1">
+                <div class="db-stat-icon">⚡</div>
+                <div class="db-stat-val">12</div>
+                <div class="db-stat-label">Day Streak</div>
+                <div class="db-stat-change">Keep it up! 🔥</div>
+              </div>
+              <div class="db-stat animate delay-2">
+                <div class="db-stat-icon">⏱</div>
+                <div class="db-stat-val" id="stat-hours">38h</div>
+                <div class="db-stat-label">Total Learn Time</div>
+                <div class="db-stat-change">↑ 4h this week</div>
+              </div>
+              <div class="db-stat animate delay-3">
+                <div class="db-stat-icon">🏆</div>
+                <div class="db-stat-val" id="stat-certs">2</div>
+                <div class="db-stat-label">Certificates Earned</div>
+                <div class="db-stat-change">2 more in progress</div>
+              </div>
+            </div>
+
+            <!-- My Courses in progress -->
+            <div class="section-hd">
+              <h3>Continue Learning</h3>
+              <a
+                href="courses.html"
+                class="btn btn-outline"
+                style="font-size: 0.82rem; padding: 0.45rem 1rem"
+                >Browse More</a
+              >
+            </div>
+            <div class="my-courses">
+              <div class="course-progress-card animate">
+                <div
+                  class="cpc-thumb"
+                  style="background: linear-gradient(135deg, #0f1117, #2d3748)"
+                >
+                  🐍
+                </div>
+                <div class="cpc-info">
+                  <div class="cpc-title">Python for Data Science & AI</div>
+                  <div class="cpc-meta">Dr. Sarah Chen · Lesson 22 of 48</div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 46%"></div>
+                  </div>
+                  <div class="progress-text">
+                    <span>46% complete</span><span>22 / 48</span>
+                  </div>
+                  <button
+                    class="resume-btn"
+                    onclick="showToast('Resuming course...', 'success')"
+                  >
+                    Resume →
+                  </button>
+                </div>
+              </div>
+              <div class="course-progress-card animate delay-1">
+                <div
+                  class="cpc-thumb"
+                  style="background: linear-gradient(135deg, #1a1a2e, #e94560)"
+                >
+                  🎨
+                </div>
+                <div class="cpc-info">
+                  <div class="cpc-title">UI/UX Design Bootcamp</div>
+                  <div class="cpc-meta">Priya Sharma · Lesson 41 of 55</div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 75%; background: var(--teal)"
+                    ></div>
+                  </div>
+                  <div class="progress-text">
+                    <span>75% complete</span><span>41 / 55</span>
+                  </div>
+                  <button
+                    class="resume-btn"
+                    onclick="showToast('Resuming course...', 'success')"
+                  >
+                    Resume →
+                  </button>
+                </div>
+              </div>
+              <div class="course-progress-card animate delay-2">
+                <div
+                  class="cpc-thumb"
+                  style="background: linear-gradient(135deg, #1e3a5f, #2d7d9a)"
+                >
+                  ☁️
+                </div>
+                <div class="cpc-info">
+                  <div class="cpc-title">AWS Solutions Architect 2026</div>
+                  <div class="cpc-meta">Mark Rivera · Lesson 8 of 62</div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 13%; background: var(--gold)"
+                    ></div>
+                  </div>
+                  <div class="progress-text">
+                    <span>13% complete</span><span>8 / 62</span>
+                  </div>
+                  <button
+                    class="resume-btn"
+                    onclick="showToast('Resuming course...', 'success')"
+                  >
+                    Resume →
+                  </button>
+                </div>
+              </div>
+              <div class="course-progress-card animate delay-3">
+                <div
+                  class="cpc-thumb"
+                  style="background: linear-gradient(135deg, #1a3c34, #2ecc71)"
+                >
+                  📈
+                </div>
+                <div class="cpc-info">
+                  <div class="cpc-title">Business Analytics with Power BI</div>
+                  <div class="cpc-meta">Emma Wilson · Lesson 38 of 40</div>
+                  <div class="progress-bar">
+                    <div
+                      class="progress-fill"
+                      style="width: 95%; background: var(--teal)"
+                    ></div>
+                  </div>
+                  <div class="progress-text">
+                    <span>95% complete</span><span>38 / 40</span>
+                  </div>
+                  <button
+                    class="resume-btn"
+                    style="background: var(--teal)"
+                    onclick="showToast('Almost done! Keep going!', 'success')"
+                  >
+                    Almost Done! →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity & Schedule -->
+            <div class="db-two-col">
+              <div class="db-widget animate">
+                <h4>Recent Activity</h4>
+                <div class="activity-item">
+                  <div
+                    class="activity-dot"
+                    style="background: var(--teal)"
+                  ></div>
+                  <div>
+                    <div class="activity-text">
+                      Completed Lesson 41: Interaction Design in UI/UX Bootcamp
+                    </div>
+                    <div class="activity-time">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div
+                    class="activity-dot"
+                    style="background: var(--accent)"
+                  ></div>
+                  <div>
+                    <div class="activity-text">
+                      Scored 94% on the Python Quiz — NumPy Fundamentals
+                    </div>
+                    <div class="activity-time">Yesterday, 3:15 PM</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div
+                    class="activity-dot"
+                    style="background: var(--gold)"
+                  ></div>
+                  <div>
+                    <div class="activity-text">
+                      Joined live Q&A session with Mark Rivera on AWS IAM
+                    </div>
+                    <div class="activity-time">2 days ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background: #7c3aed"></div>
+                  <div>
+                    <div class="activity-text">
+                      Earned "Python Fundamentals" badge 🎉
+                    </div>
+                    <div class="activity-time">3 days ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div
+                    class="activity-dot"
+                    style="background: var(--ink-muted)"
+                  ></div>
+                  <div>
+                    <div class="activity-text">
+                      Enrolled in AWS Solutions Architect course
+                    </div>
+                    <div class="activity-time">5 days ago</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="db-widget animate delay-1">
+                <h4>Upcoming Schedule</h4>
+                <div class="schedule-item">
+                  <div class="schedule-time">Today<br />2:00 PM</div>
+                  <div class="schedule-content">
+                    <div class="schedule-title">Live Q&A: AWS Security</div>
+                    <div class="schedule-type">With Mark Rivera</div>
+                  </div>
+                  <span
+                    class="schedule-badge"
+                    style="background: var(--accent-soft); color: var(--accent)"
+                    >Live</span
+                  >
+                </div>
+                <div class="schedule-item">
+                  <div class="schedule-time">Today<br />5:00 PM</div>
+                  <div class="schedule-content">
+                    <div class="schedule-title">
+                      Study Group: Design Systems
+                    </div>
+                    <div class="schedule-type">5 members</div>
+                  </div>
+                  <span
+                    class="schedule-badge"
+                    style="background: var(--teal-soft); color: var(--teal)"
+                    >Group</span
+                  >
+                </div>
+                <div class="schedule-item">
+                  <div class="schedule-time">Tomorrow<br />10:00 AM</div>
+                  <div class="schedule-content">
+                    <div class="schedule-title">Python Final Assessment</div>
+                    <div class="schedule-type">60 minutes · 30 questions</div>
+                  </div>
+                  <span
+                    class="schedule-badge"
+                    style="background: var(--gold-soft); color: var(--gold)"
+                    >Quiz</span
+                  >
+                </div>
+                <div class="schedule-item">
+                  <div class="schedule-time">Feb 20<br />3:00 PM</div>
+                  <div class="schedule-content">
+                    <div class="schedule-title">
+                      Webinar: Machine Learning Trends
+                    </div>
+                    <div class="schedule-type">Open to all</div>
+                  </div>
+                  <span
+                    class="schedule-badge"
+                    style="background: rgba(124, 58, 237, 0.1); color: #7c3aed"
+                    >Webinar</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificates section (hidden by default) -->
+          <div id="section-certificates" style="display: none">
+            <h2 class="display-h2" style="margin-bottom: 2rem">
+              My Certificates
+            </h2>
+            <div class="grid-2">
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid var(--border);
+                  border-radius: var(--radius);
+                  padding: 2rem;
+                  text-align: center;
+                "
+              >
+                <div style="font-size: 3rem; margin-bottom: 1rem">🏆</div>
+                <h3
+                  style="
+                    font-family: var(--font-display);
+                    font-weight: 700;
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  Business Analytics
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--ink-muted)">
+                  Issued Jan 15, 2026
+                </p>
+                <button
+                  class="resume-btn"
+                  style="margin-top: 1rem; padding: 0.5rem 1.5rem"
+                  onclick="showToast('Certificate downloaded!', 'success')"
+                >
+                  Download PDF
+                </button>
+              </div>
+              <div
+                style="
+                  background: #fff;
+                  border: 1px solid var(--border);
+                  border-radius: var(--radius);
+                  padding: 2rem;
+                  text-align: center;
+                "
+              >
+                <div style="font-size: 3rem; margin-bottom: 1rem">🥇</div>
+                <h3
+                  style="
+                    font-family: var(--font-display);
+                    font-weight: 700;
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  Python Fundamentals
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--ink-muted)">
+                  Issued Dec 3, 2025
+                </p>
+                <button
+                  class="resume-btn"
+                  style="margin-top: 1rem; padding: 0.5rem 1.5rem"
+                  onclick="showToast('Certificate downloaded!', 'success')"
+                >
+                  Download PDF
+                </button>
+              </div>
+              <div
+                style="
+                  background: var(--paper);
+                  border: 2px dashed var(--border);
+                  border-radius: var(--radius);
+                  padding: 2rem;
+                  text-align: center;
+                  color: var(--ink-muted);
+                "
+              >
+                <div style="font-size: 3rem; margin-bottom: 1rem">⏳</div>
+                <h3
+                  style="
+                    font-family: var(--font-display);
+                    font-weight: 700;
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  UI/UX Design
+                </h3>
+                <p style="font-size: 0.85rem">75% complete — finish to earn</p>
+              </div>
+              <div
+                style="
+                  background: var(--paper);
+                  border: 2px dashed var(--border);
+                  border-radius: var(--radius);
+                  padding: 2rem;
+                  text-align: center;
+                  color: var(--ink-muted);
+                "
+              >
+                <div style="font-size: 3rem; margin-bottom: 1rem">⏳</div>
+                <h3
+                  style="
+                    font-family: var(--font-display);
+                    font-weight: 700;
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  AWS Solutions Architect
+                </h3>
+                <p style="font-size: 0.85rem">13% complete — keep going</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile section (hidden by default) -->
+          <div id="section-profile" style="display: none">
+            <h2 class="display-h2" style="margin-bottom: 2rem">My Profile</h2>
+            <div
+              style="
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 2.5rem;
+                max-width: 600px;
+              "
+            >
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="profile-name" value="" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="profile-email" value="" />
+              </div>
+              <div class="form-group">
+                <label>Bio</label>
+                <textarea placeholder="Tell us about yourself...">
+Learning enthusiast. Building skills one course at a time.</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label>Learning Goal</label>
+                <select>
+                  <option>Career Change</option>
+                  <option>Skill Development</option>
+                  <option>Personal Interest</option>
+                </select>
+              </div>
+              <button
+                class="resume-btn"
+                style="padding: 0.7rem 2rem; font-size: 0.9rem"
+                onclick="showToast('Profile saved!', 'success')"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+
+          <!-- Settings placeholder -->
+          <div id="section-settings" style="display: none">
+            <h2 class="display-h2" style="margin-bottom: 2rem">Settings</h2>
+            <div
+              style="
+                background: #fff;
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 2.5rem;
+                max-width: 600px;
+              "
+            >
+              <h4
+                style="font-family: var(--font-display); margin-bottom: 1.5rem"
+              >
+                Notifications
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 1rem">
+                <label
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    cursor: pointer;
+                  "
+                >
+                  <span>Email reminders</span>
+                  <input
+                    type="checkbox"
+                    checked
+                    style="
+                      accent-color: var(--accent);
+                      width: 18px;
+                      height: 18px;
+                    "
+                  />
+                </label>
+                <label
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    cursor: pointer;
+                  "
+                >
+                  <span>Live session alerts</span>
+                  <input
+                    type="checkbox"
+                    checked
+                    style="
+                      accent-color: var(--accent);
+                      width: 18px;
+                      height: 18px;
+                    "
+                  />
+                </label>
+                <label
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    cursor: pointer;
+                  "
+                >
+                  <span>Weekly progress report</span>
+                  <input
+                    type="checkbox"
+                    style="
+                      accent-color: var(--accent);
+                      width: 18px;
+                      height: 18px;
+                    "
+                  />
+                </label>
+              </div>
+              <button
+                class="resume-btn"
+                style="
+                  padding: 0.7rem 2rem;
+                  font-size: 0.9rem;
+                  margin-top: 2rem;
+                "
+                onclick="showToast('Settings saved!', 'success')"
+              >
+                Save Settings
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ✅ FIX: shared.js and api.js loaded once, in correct order -->
+    <script src="assets/shared.js"></script>
+    <script src="assets/api.js"></script>
+    <script>
+      function showSection(id) {
+        const sections = ["overview", "certificates", "profile", "settings"];
+        sections.forEach((s) => {
+          const el = document.getElementById("section-" + s);
+          if (el) el.style.display = s === id ? "block" : "none";
+        });
+        document
+          .querySelectorAll(".sidebar-link")
+          .forEach((l) => l.classList.remove("active"));
+        event && event.target && event.target.classList.add("active");
+      }
+
+      // ✅ FIX: Removed the old DOMContentLoaded that used getAuthState() (sessionStorage)
+      //         and redirected to login.html — that was conflicting with requireAuth() in api.js.
+      //
+      //         Now we only use Auth.getUser() from api.js (localStorage) to populate
+      //         the profile form fields. All auth checking and greeting/sidebar/avatar
+      //         population is handled by requireAuth() + loadDashboardData() in api.js.
+      document.addEventListener("DOMContentLoaded", () => {
+        const user = Auth.getUser();
+        if (!user) return; // requireAuth() in api.js already redirects to login.html
+
+        const name =
+          user.full_name ||
+          (user.first_name + " " + (user.last_name || "")).trim() ||
+          "Learner";
+
+        if (document.getElementById("profile-name"))
+          document.getElementById("profile-name").value = name;
+        if (document.getElementById("profile-email"))
+          document.getElementById("profile-email").value = user.email || "";
+      });
+    </script>
+  </body>
+</html>

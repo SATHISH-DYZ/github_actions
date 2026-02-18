@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Features — NexLearn</title>
+    <link rel="stylesheet" href="assets/shared.css" />
+    <style>
+      .features-hero {
+        padding: 5rem 2rem 4rem;
+        text-align: center;
+        background: linear-gradient(
+          180deg,
+          rgba(232, 80, 42, 0.05) 0%,
+          transparent 100%
+        );
+      }
+      .features-hero h1 {
+        max-width: 700px;
+        margin: 0.75rem auto 1rem;
+      }
+      .features-hero .lead {
+        margin: 0 auto;
+      }
+
+      /* Feature category tabs */
+      .tabs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 1rem;
+        margin-top: 2.5rem;
+      }
+      .tab-btn {
+        padding: 0.55rem 1.3rem;
+        border-radius: 50px;
+        border: 1.5px solid var(--border);
+        background: white;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--ink-soft);
+      }
+      .tab-btn.active,
+      .tab-btn:hover {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+
+      /* Big feature grid */
+      .feature-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .f-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        transition: var(--transition);
+      }
+      .f-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+      .f-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+      .f-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .f-card p {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        line-height: 1.65;
+      }
+
+      /* Comparison table */
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+      }
+      .compare-table th,
+      .compare-table td {
+        padding: 1rem 1.25rem;
+        text-align: center;
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .compare-table th {
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+      }
+      .compare-table th:first-child {
+        text-align: left;
+      }
+      .compare-table td:first-child {
+        text-align: left;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+      .compare-table tr:last-child td {
+        border-bottom: none;
+      }
+      .compare-table tr:hover td {
+        background: var(--paper);
+      }
+      .check {
+        color: var(--teal);
+        font-size: 1.2rem;
+      }
+      .cross {
+        color: #ccc;
+        font-size: 1.2rem;
+      }
+
+      @media (max-width: 800px) {
+        .feature-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 550px) {
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-root"></div>
+    <div id="toast"></div>
+
+    <div class="page">
+      <!-- HERO -->
+      <div class="features-hero">
+        <span class="section-tag">Everything you need</span>
+        <h1 class="display-h1">
+          Powerful Features for<br /><em
+            style="font-style: italic; color: var(--accent)"
+            >Serious Learners</em
+          >
+        </h1>
+        <p class="lead">
+          NexLearn packs enterprise-grade tools into an intuitive platform that
+          educators and learners actually enjoy using.
+        </p>
+      </div>
+
+      <!-- MAIN FEATURES -->
+      <section class="section">
+        <div class="container">
+          <div class="section-center" style="margin-bottom: 3rem">
+            <span class="section-tag">Core features</span>
+            <h2 class="display-h2">Built for Every Learning Need</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="f-card animate">
+              <div
+                class="f-icon"
+                style="background: var(--accent-soft); color: var(--accent)"
+              >
+                🤖
+              </div>
+              <h3>AI Learning Paths</h3>
+              <p>
+                Adaptive algorithms build personalized learning journeys based
+                on your goals, schedule, and existing knowledge level.
+              </p>
+            </div>
+            <div class="f-card animate delay-1">
+              <div
+                class="f-icon"
+                style="background: var(--teal-soft); color: var(--teal)"
+              >
+                📊
+              </div>
+              <h3>Progress Analytics</h3>
+              <p>
+                Deep-dive dashboards show your streaks, completion rates, quiz
+                scores, and time invested — all in real time.
+              </p>
+            </div>
+            <div class="f-card animate delay-2">
+              <div
+                class="f-icon"
+                style="background: var(--gold-soft); color: var(--gold)"
+              >
+                🏆
+              </div>
+              <h3>Verified Certificates</h3>
+              <p>
+                Blockchain-verified certificates that employers and LinkedIn
+                recognize. Share with one click.
+              </p>
+            </div>
+            <div class="f-card animate">
+              <div class="f-icon" style="background: #f0e6ff; color: #7c3aed">
+                💬
+              </div>
+              <h3>Live Q&A Sessions</h3>
+              <p>
+                Join weekly live sessions with instructors. Ask questions,
+                discuss concepts, and network with peers.
+              </p>
+            </div>
+            <div class="f-card animate delay-1">
+              <div class="f-icon" style="background: #e6f4ff; color: #2563eb">
+                📱
+              </div>
+              <h3>Mobile Learning</h3>
+              <p>
+                Full-featured mobile apps for iOS and Android. Download lessons
+                for offline access — learn on the go.
+              </p>
+            </div>
+            <div class="f-card animate delay-2">
+              <div class="f-icon" style="background: #fff0e6; color: #ea580c">
+                🔔
+              </div>
+              <h3>Smart Reminders</h3>
+              <p>
+                Intelligent nudges keep your learning streak alive. Set study
+                goals and let NexLearn keep you accountable.
+              </p>
+            </div>
+            <div class="f-card animate">
+              <div class="f-icon" style="background: #e6fff9; color: #059669">
+                👥
+              </div>
+              <h3>Study Groups</h3>
+              <p>
+                Form or join study cohorts with learners on the same path.
+                Accountability + collaboration = faster results.
+              </p>
+            </div>
+            <div class="f-card animate delay-1">
+              <div
+                class="f-icon"
+                style="background: #fff5f0; color: var(--accent)"
+              >
+                📝
+              </div>
+              <h3>Quizzes & Assessments</h3>
+              <p>
+                Spaced repetition quizzes, scenario-based challenges, and
+                proctored exams — all in one place.
+              </p>
+            </div>
+            <div class="f-card animate delay-2">
+              <div class="f-icon" style="background: #f5f0ff; color: #7c3aed">
+                🔗
+              </div>
+              <h3>LMS Integrations</h3>
+              <p>
+                Connect with Slack, Zoom, Salesforce, HubSpot and 50+ tools.
+                Bring NexLearn into your existing workflow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOR INSTRUCTORS -->
+      <section class="section" style="background: var(--paper-warm)">
+        <div class="container">
+          <div class="section-center" style="margin-bottom: 3rem">
+            <!-- <span class="section-tag gold">For Instructors</span> -->
+            <h2 class="display-h2">Create & Monetize Your Expertise</h2>
+            <p class="lead" style="margin: 0.75rem auto 0">
+              NexLearn gives educators the tools to build, grow, and profit from
+              world-class online courses.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="f-card animate">
+              <div
+                class="f-icon"
+                style="background: var(--gold-soft); color: var(--gold)"
+              >
+                🎬
+              </div>
+              <h3>Drag-Drop Course Builder</h3>
+              <p>
+                Build stunning course pages with video, quizzes, assignments,
+                and live sessions — no coding needed.
+              </p>
+            </div>
+            <div class="f-card animate delay-1">
+              <div
+                class="f-icon"
+                style="background: var(--gold-soft); color: var(--gold)"
+              >
+                💰
+              </div>
+              <h3>Revenue Dashboard</h3>
+              <p>
+                Track earnings, payout history, enrollments, and refunds in a
+                clear, real-time revenue center.
+              </p>
+            </div>
+            <div class="f-card animate delay-2">
+              <div
+                class="f-icon"
+                style="background: var(--gold-soft); color: var(--gold)"
+              >
+                📣
+              </div>
+              <h3>Marketing Tools</h3>
+              <p>
+                Coupons, affiliate programs, email sequences, and landing page
+                builders — grow your student base fast.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON TABLE -->
+      <!-- <section class="section">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:3rem;">
+          <span class="section-tag">Why NexLearn</span>
+          <h2 class="display-h2">How We Compare</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="compare-table animate">
+            <thead>
+              <tr>
+                <th style="text-align:left;">Feature</th>
+                <th style="background:var(--accent);">NexLearn</th>
+                <th>Udemy</th>
+                <th>Coursera</th>
+                <th>Teachable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>AI Learning Paths</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+              <tr><td>Live Instructor Q&A</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td></tr>
+              <tr><td>Verified Certificates</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td></tr>
+              <tr><td>Study Groups</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+              <tr><td>Offline Mobile Access</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td></tr>
+              <tr><td>Custom Branding</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="check">✓</td></tr>
+              <tr><td>Revenue Share</td><td>90%</td><td>37%</td><td>50%</td><td>95%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section> -->
+
+      <!-- CTA -->
+      <section
+        class="section section-center"
+        style="background: var(--ink); color: #fff"
+      >
+        <div class="animate">
+          <h2 class="display-h2" style="color: #fff; margin-bottom: 1rem">
+            Ready to Experience It?
+          </h2>
+          <p
+            class="lead"
+            style="color: rgba(255, 255, 255, 0.7); margin: 0 auto 2rem"
+          >
+            Start free — no credit card required. Upgrade anytime.
+          </p>
+          <div
+            style="
+              display: flex;
+              gap: 1rem;
+              justify-content: center;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="signup.html" class="btn btn-primary btn-lg"
+              >Start Free Trial</a
+            >
+            <a
+              href="pricing.html"
+              class="btn btn-lg"
+              style="
+                background: rgba(255, 255, 255, 0.1);
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+              "
+              >View Pricing</a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="footer-root"></div>
+    <script src="assets/shared.js"></script>
+  </body>
+</html>
