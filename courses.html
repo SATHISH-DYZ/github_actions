@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courses — NexLearn</title>
+  <link rel="stylesheet" href="assets/shared.css"/>
+  <style>
+    .courses-hero {
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      background: var(--paper-warm);
+      border-bottom: 1px solid var(--border);
+    }
+    .courses-hero h1 { max-width: 700px; margin: 0.75rem auto 1rem; }
+
+    /* Search bar */
+    .search-bar {
+      display: flex; gap: 0.75rem; max-width: 600px; margin: 1.5rem auto 0;
+      background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-bar input {
+      flex: 1; border: none; outline: none; font-family: var(--font-body);
+      font-size: 0.95rem; background: transparent; color: var(--ink);
+    }
+    .search-bar button {
+      padding: 0.65rem 1.5rem; background: var(--accent); color: #fff;
+      border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer;
+      font-family: var(--font-body); font-size: 0.9rem; transition: var(--transition);
+    }
+    .search-bar button:hover { background: var(--accent-hover); }
+
+    /* Filter row */
+    .filter-row {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+      padding: 1.5rem 3rem; border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .filter-label { font-size: 0.85rem; font-weight: 600; color: var(--ink-muted); margin-right: 0.25rem; }
+    .filter-chip {
+      padding: 0.4rem 1rem; border: 1.5px solid var(--border); border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+      background: #fff; color: var(--ink-soft);
+    }
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
+    .filter-select {
+      padding: 0.4rem 0.8rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 0.85rem; font-family: var(--font-body); cursor: pointer; background: #fff;
+    }
+
+    /* Course grid */
+    .courses-layout { max-width: 1200px; margin: 0 auto; padding: 2.5rem 3rem; }
+    .courses-count { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 1.5rem; }
+
+    .course-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; transition: var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .course-thumb {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative;
+    }
+    .course-level-badge {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      padding: 0.2rem 0.6rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700;
+      background: rgba(255,255,255,0.15); color: #fff; backdrop-filter: blur(4px);
+    }
+    .course-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+    .course-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+    .course-category {
+      font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 50px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .course-rating { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+    .course-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem; line-height: 1.35; }
+    .course-author { font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 0.6rem; }
+    .course-stats { display: flex; gap: 1rem; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 0.75rem; }
+    .course-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--border-soft); }
+    .course-price { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; color: var(--ink); }
+    .original-price { font-size: 0.8rem; color: var(--ink-muted); text-decoration: line-through; margin-left: 0.3rem; }
+    .enroll-btn {
+      padding: 0.4rem 1rem; background: var(--accent); color: #fff;
+      border: none; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition); font-family: var(--font-body);
+      text-decoration: none;
+    }
+    .enroll-btn:hover { background: var(--accent-hover); }
+
+    @media(max-width:800px){ .courses-layout{padding:2rem 1.5rem;} .filter-row{padding:1rem 1.5rem;} }
+  </style>
+</head>
+<body>
+  <div id="nav-root"></div>
+  <div id="toast"></div>
+
+  <div class="page">
+    <!-- HERO -->
+    <div class="courses-hero">
+      <span class="section-tag">850+ courses</span>
+      <h1 class="display-h1">Find Your Next<br><em style="font-style:italic;color:var(--accent)">Skill</em></h1>
+      <p class="lead" style="margin:0 auto;">Expert-led, industry-aligned courses across tech, business, design, and more.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search courses, skills, or instructors..."/>
+        <button onclick="filterCourses()">Search</button>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-row">
+      <span class="filter-label">Category:</span>
+      <span class="filter-chip active" onclick="setFilter(this,'all')">All</span>
+      <span class="filter-chip" onclick="setFilter(this,'tech')">Tech</span>
+      <span class="filter-chip" onclick="setFilter(this,'design')">Design</span>
+      <span class="filter-chip" onclick="setFilter(this,'business')">Business</span>
+      <span class="filter-chip" onclick="setFilter(this,'data')">Data Science</span>
+      <span class="filter-chip" onclick="setFilter(this,'cloud')">Cloud</span>
+      <span class="filter-chip" onclick="setFilter(this,'marketing')">Marketing</span>
+      <div style="margin-left:auto;">
+        <select class="filter-select" onchange="sortCourses(this.value)">
+          <option value="popular">Most Popular</option>
+          <option value="newest">Newest</option>
+          <option value="rating">Highest Rated</option>
+          <option value="price-lo">Price: Low to High</option>
+          <option value="price-hi">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- COURSE GRID -->
+    <div class="courses-layout">
+      <p class="courses-count" id="courses-count">Showing <strong>12</strong> courses</p>
+      <div class="grid-3" id="courses-grid"></div>
+    </div>
+
+  </div>
+
+  <div id="footer-root"></div>
+  <script src="assets/shared.js"></script>
+  <script>
+    const ALL_COURSES = [
+      { id:1, emoji:'🐍', bg:'linear-gradient(135deg,#0f1117,#2d3748)', category:'tech', tag:'Python', tagColor:'var(--accent-soft)', tagText:'var(--accent)', title:'Python for Data Science & AI', author:'Dr. Sarah Chen', lessons:48, hours:32, rating:4.9, reviews:8420, price:89, original:149, level:'Beginner' },
+      { id:2, emoji:'☁️', bg:'linear-gradient(135deg,#1e3a5f,#2d7d9a)', category:'cloud', tag:'Cloud', tagColor:'var(--teal-soft)', tagText:'var(--teal)', title:'AWS Solutions Architect 2026', author:'Mark Rivera', lessons:62, hours:45, rating:4.8, reviews:6130, price:119, original:189, level:'Intermediate' },
+      { id:3, emoji:'🎨', bg:'linear-gradient(135deg,#1a1a2e,#e94560)', category:'design', tag:'Design', tagColor:'var(--gold-soft)', tagText:'var(--gold)', title:'UI/UX Design Bootcamp', author:'Priya Sharma', lessons:55, hours:38, rating:4.9, reviews:12040, price:99, original:159, level:'All Levels' },
+      { id:4, emoji:'⚛️', bg:'linear-gradient(135deg,#0a192f,#00b4d8)', category:'tech', tag:'React', tagColor:'var(--accent-soft)', tagText:'var(--accent)', title:'React & Next.js 15 Complete', author:'Kevin Park', lessons:72, hours:54, rating:4.8, reviews:9210, price:109, original:179, level:'Intermediate' },
+      { id:5, emoji:'📈', bg:'linear-gradient(135deg,#1a3c34,#2ecc71)', category:'data', tag:'Data', tagColor:'var(--teal-soft)', tagText:'var(--teal)', title:'Business Analytics with Power BI', author:'Emma Wilson', lessons:40, hours:28, rating:4.7, reviews:4320, price:79, original:129, level:'Beginner' },
+      { id:6, emoji:'🔒', bg:'linear-gradient(135deg,#1a0533,#6b21a8)', category:'tech', tag:'Security', tagColor:'var(--accent-soft)', tagText:'var(--accent)', title:'Ethical Hacking & Cybersecurity', author:'Alex Turner', lessons:58, hours:42, rating:4.9, reviews:7850, price:129, original:199, level:'Advanced' },
+      { id:7, emoji:'📊', bg:'linear-gradient(135deg,#0f2027,#203a43,#2c5364)', category:'data', tag:'Data', tagColor:'var(--teal-soft)', tagText:'var(--teal)', title:'Machine Learning A–Z with Python', author:'Dr. Maria Santos', lessons:85, hours:62, rating:4.8, reviews:18200, price:99, original:169, level:'All Levels' },
+      { id:8, emoji:'📣', bg:'linear-gradient(135deg,#4a1942,#c74b50)', category:'marketing', tag:'Marketing', tagColor:'var(--gold-soft)', tagText:'var(--gold)', title:'Digital Marketing Masterclass', author:'James Horner', lessons:44, hours:31, rating:4.6, reviews:5410, price:69, original:119, level:'Beginner' },
+      { id:9, emoji:'🐳', bg:'linear-gradient(135deg,#0f1117,#1a5276)', category:'cloud', tag:'DevOps', tagColor:'var(--teal-soft)', tagText:'var(--teal)', title:'Docker & Kubernetes for DevOps', author:'Sofia Nguyen', lessons:50, hours:36, rating:4.7, reviews:3980, price:109, original:169, level:'Intermediate' },
+      { id:10, emoji:'💼', bg:'linear-gradient(135deg,#2c1654,#875a7b)', category:'business', tag:'Business', tagColor:'var(--gold-soft)', tagText:'var(--gold)', title:'MBA Essentials: Strategy & Leadership', author:'Prof. David Lang', lessons:38, hours:26, rating:4.8, reviews:6700, price:89, original:149, level:'All Levels' },
+      { id:11, emoji:'🎯', bg:'linear-gradient(135deg,#1a1a1a,#e8502a)', category:'marketing', tag:'SEO', tagColor:'var(--accent-soft)', tagText:'var(--accent)', title:'SEO Mastery: Rank #1 on Google', author:'Lena Fischer', lessons:35, hours:22, rating:4.9, reviews:9870, price:59, original:99, level:'Beginner' },
+      { id:12, emoji:'🖥️', bg:'linear-gradient(135deg,#0d1b2a,#00509d)', category:'tech', tag:'Full Stack', tagColor:'var(--accent-soft)', tagText:'var(--accent)', title:'Full Stack Web Dev Bootcamp', author:'Tom Bradley', lessons:120, hours:90, rating:4.7, reviews:22100, price:149, original:249, level:'All Levels' },
+    ];
+
+    let activeFilter = 'all';
+
+    function setFilter(el, cat) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      activeFilter = cat;
+      renderCourses();
+    }
+
+    function filterCourses() {
+      renderCourses();
+    }
+
+    function sortCourses(val) {
+      renderCourses(val);
+    }
+
+    function renderCourses(sort = 'popular') {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = ALL_COURSES.filter(c => {
+        const matchCat = activeFilter === 'all' || c.category === activeFilter;
+        const matchQ = !q || c.title.toLowerCase().includes(q) || c.author.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sort === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+      else if (sort === 'price-lo') filtered.sort((a,b) => a.price - b.price);
+      else if (sort === 'price-hi') filtered.sort((a,b) => b.price - a.price);
+      else if (sort === 'newest') filtered.sort((a,b) => b.id - a.id);
+      else filtered.sort((a,b) => b.reviews - a.reviews);
+
+      document.getElementById('courses-count').innerHTML = `Showing <strong>${filtered.length}</strong> courses`;
+      const grid = document.getElementById('courses-grid');
+      grid.innerHTML = filtered.map(c => `
+        <div class="course-card">
+          <div class="course-thumb" style="background:${c.bg};">
+            ${c.emoji}
+            <span class="course-level-badge">${c.level}</span>
+          </div>
+          <div class="course-body">
+            <div class="course-meta">
+              <span class="course-category" style="background:${c.tagColor};color:${c.tagText};">${c.tag}</span>
+              <span class="course-rating">★ ${c.rating} (${c.reviews.toLocaleString()})</span>
+            </div>
+            <div class="course-title">${c.title}</div>
+            <div class="course-author">By ${c.author}</div>
+            <div class="course-stats">
+              <span>📹 ${c.lessons} lessons</span>
+              <span>⏱ ${c.hours}h</span>
+            </div>
+            <div class="course-footer">
+              <span class="course-price">$${c.price} <span class="original-price">$${c.original}</span></span>
+              <a href="signup.html" class="enroll-btn">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCourses);
+  </script>
+</body>
+</html>

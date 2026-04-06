@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexLearn — Intelligent Learning Platform</title>
+    <link rel="stylesheet" href="assets/shared.css" />
+    <style>
+      /* ── HERO ──────────────────────────────── */
+      .hero {
+        min-height: calc(100vh - var(--nav-h));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 5rem 2rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 60% at 50% 0%,
+            rgba(232, 80, 42, 0.08) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 20% 80%,
+            rgba(30, 158, 140, 0.06) 0%,
+            transparent 60%
+          );
+      }
+      .hero-noise {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 2.5rem;
+        animation: fadeUp 0.7s ease both;
+      }
+      .hero-badge-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.4);
+        }
+      }
+      .hero h1 {
+        animation: fadeUp 0.7s 0.1s ease both;
+        margin-bottom: 1.5rem;
+      }
+      .hero-em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero-lead {
+        animation: fadeUp 0.7s 0.2s ease both;
+        margin: 0 auto 2.5rem;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: fadeUp 0.7s 0.3s ease both;
+      }
+      .hero-social-proof {
+        margin-top: 3.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+        animation: fadeUp 0.7s 0.5s ease both;
+      }
+      .hero-avatars {
+        display: flex;
+      }
+      .hero-avatars span {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2.5px solid var(--paper);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #fff;
+        margin-left: -8px;
+      }
+      .hero-avatars span:first-child {
+        margin-left: 0;
+      }
+      .hero-stars {
+        color: var(--gold);
+        letter-spacing: -1px;
+        font-size: 1rem;
+      }
+
+      /* ── LOGOS BAR ─────────────────────────── */
+      .logos-bar {
+        padding: 2.5rem 3rem;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--paper-warm);
+      }
+      .logos-bar-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .logos-bar p {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .logos-list {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .logo-pill {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--ink-muted);
+        opacity: 0.5;
+        transition: var(--transition);
+      }
+      .logo-pill:hover {
+        opacity: 0.9;
+        color: var(--ink);
+      }
+
+      /* ── STATS ─────────────────────────────── */
+      .stats-grid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        text-align: center;
+      }
+      .stat-val {
+        font-family: var(--font-display);
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        margin-top: 0.4rem;
+      }
+      @media (max-width: 700px) {
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* ── HOW IT WORKS ─────────────────────── */
+      .steps {
+        max-width: 900px;
+        margin: 3rem auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+      .step {
+        text-align: center;
+        padding: 2rem;
+      }
+      .step-num {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 900;
+        margin: 0 auto 1.2rem;
+      }
+      .step h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+      }
+      .step p {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        line-height: 1.6;
+      }
+      @media (max-width: 700px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ── FEATURE HIGHLIGHT ────────────────── */
+      .feature-split {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .feature-split.reverse {
+      }
+      .feature-visual {
+        background: var(--ink);
+        border-radius: var(--radius-lg);
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-visual-inner {
+        width: 85%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .fv-bar {
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+      .fv-bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        background: var(--accent);
+        border-radius: 4px;
+        animation: loadBar 2.5s infinite ease-in-out;
+      }
+      @keyframes loadBar {
+        0% {
+          width: 0%;
+        }
+        60% {
+          width: var(--w, 70%);
+        }
+        100% {
+          width: var(--w, 70%);
+        }
+      }
+      .fv-bar:nth-child(1)::after {
+        --w: 82%;
+        animation-delay: 0s;
+      }
+      .fv-bar:nth-child(2)::after {
+        --w: 65%;
+        animation-delay: 0.3s;
+        background: var(--teal);
+      }
+      .fv-bar:nth-child(3)::after {
+        --w: 91%;
+        animation-delay: 0.6s;
+        background: var(--gold);
+      }
+      .fv-bar:nth-child(4)::after {
+        --w: 54%;
+        animation-delay: 0.9s;
+      }
+      .fv-label {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 500;
+      }
+
+      .feature-text .display-h2 {
+        margin-bottom: 1rem;
+      }
+      .feature-text .lead {
+        margin-bottom: 1.5rem;
+      }
+      .feature-check-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .feature-check-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+      }
+      .fc-icon {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        background: var(--teal-soft);
+        color: var(--teal);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      @media (max-width: 800px) {
+        .feature-split {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+      }
+
+      /* ── COURSES PREVIEW ──────────────────── */
+      .course-card {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #fff;
+        transition: var(--transition);
+      }
+      .course-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+      }
+      .course-thumb {
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+      }
+      .course-body {
+        padding: 1.25rem;
+      }
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+      .course-tag-pill {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 50px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .course-rating {
+        font-size: 0.8rem;
+        color: var(--gold);
+      }
+      .course-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 0.4rem;
+        line-height: 1.3;
+      }
+      .course-author {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        margin-bottom: 0.75rem;
+      }
+      .course-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-soft);
+      }
+      .course-price {
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 1.1rem;
+      }
+      .course-students {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* ── TESTIMONIALS ─────────────────────── */
+      .testimonials-bg {
+        background: var(--ink);
+        color: #fff;
+      }
+      .testimonials-bg .display-h2,
+      .testimonials-bg .section-tag {
+        color: #fff;
+      }
+      .testimonial-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius);
+        padding: 2rem;
+      }
+      .testimonial-stars {
+        color: var(--gold);
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+      }
+      .testimonial-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 1.5rem;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .testimonial-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #fff;
+      }
+      .testimonial-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #fff;
+      }
+      .testimonial-role {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ── CTA BANNER ───────────────────────── */
+      .cta-banner {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .cta-banner .display-h2 {
+        margin-bottom: 1rem;
+      }
+      .cta-banner .lead {
+        margin: 0 auto 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-root"></div>
+    <div id="toast"></div>
+
+    <div class="page">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-noise"></div>
+
+        <!-- <div class="hero-badge"> -->
+        <!-- <span class="hero-badge-dot"></span> -->
+        <!-- Now with AI-powered personalization -->
+        <!-- </div> -->
+
+        <h1 class="display-h1">
+          Learn Smarter,<br />
+          Grow <em class="hero-em">Faster.</em>
+        </h1>
+
+        <p class="lead hero-lead">
+          NexLearn brings world-class courses, expert instructors, and
+          intelligent progress tracking into one unified platform. Your next
+          breakthrough starts here.
+        </p>
+
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-lg"
+            >Start for Free →</a
+          >
+          <a href="courses.html" class="btn btn-outline btn-lg"
+            >Browse Courses</a
+          >
+        </div>
+
+        <div class="hero-social-proof">
+          <div class="hero-avatars">
+            <span style="background: #e8502a">A</span>
+            <span style="background: #1e9e8c">C</span>
+            <span style="background: #c49a3c">G</span>
+            <span style="background: #5c6bc0">H</span>
+            <span style="background: #e84393">J</span>
+          </div>
+          <div>
+            <div class="hero-stars">★★★★★</div>
+            <span>Trusted by <strong>120,000+</strong> learners worldwide</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGOS BAR -->
+      <div class="logos-bar">
+        <div class="logos-bar-inner">
+          <p>Trusted by teams at</p>
+          <div class="logos-list">
+            <span class="logo-pill">Google</span>
+            <span class="logo-pill">Microsoft</span>
+            <span class="logo-pill">Amazon</span>
+            <span class="logo-pill">IBM</span>
+            <span class="logo-pill">BOSCH</span>
+            <span class="logo-pill">Accenture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section
+        class="section section-center"
+        style="background: var(--paper-warm)"
+      >
+        <div class="container">
+          <!-- <span class="section-tag">Impact by numbers</span> -->
+          <h2 class="display-h2" style="margin-bottom: 3rem">
+            Results That Speak for Themselves
+          </h2>
+          <div class="stats-grid">
+            <div class="animate">
+              <div class="stat-val">
+                <span data-count="120" data-suffix="K+">0</span>
+              </div>
+              <div class="stat-label">Active Learners</div>
+            </div>
+            <div class="animate delay-1">
+              <div class="stat-val">
+                <span data-count="850" data-suffix="+">0</span>
+              </div>
+              <div class="stat-label">Expert Courses</div>
+            </div>
+            <div class="animate delay-2">
+              <div class="stat-val">
+                <span data-count="97" data-suffix="%">0</span>
+              </div>
+              <div class="stat-label">Completion Rate</div>
+            </div>
+            <div class="animate delay-3">
+              <div class="stat-val">
+                <span data-count="4" data-suffix=".9★">0</span>
+              </div>
+              <div class="stat-label">Average Rating</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="section section-center">
+        <div class="container">
+          <!-- <span class="section-tag">Simple process</span> -->
+          <h2 class="display-h2">How NexLearn Works</h2>
+          <p class="lead" style="margin: 1rem auto 0">
+            Three simple steps to transform your learning journey.
+          </p>
+          <div class="steps">
+            <div class="step animate">
+              <div class="step-num">1</div>
+              <h3>Sign Up Free</h3>
+              <p>
+                Create your account in 60 seconds. No credit card required to
+                explore our course catalog.
+              </p>
+            </div>
+            <div class="step animate delay-1">
+              <div class="step-num">2</div>
+              <h3>Choose a Course</h3>
+              <p>
+                Browse 850+ expert-led courses across tech, business, design,
+                and more. Filter by skill level or goal.
+              </p>
+            </div>
+            <div class="step animate delay-2">
+              <div class="step-num">3</div>
+              <h3>Learn & Get Certified</h3>
+              <p>
+                Complete lessons at your pace, pass assessments, and earn
+                verified certificates employers recognize.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE SPLIT -->
+      <section class="section" style="background: var(--paper-warm)">
+        <div class="container">
+          <div class="feature-split animate">
+            <div class="feature-visual">
+              <div class="feature-visual-inner">
+                <div class="fv-label">Course Progress Tracker</div>
+                <div class="fv-bar"></div>
+                <div class="fv-bar"></div>
+                <div class="fv-bar"></div>
+                <div class="fv-bar"></div>
+                <div class="fv-label" style="margin-top: 0.5rem">
+                  AI-powered recommendations ✦
+                </div>
+              </div>
+            </div>
+            <div class="feature-text">
+              <span class="section-tag teal">Smart Progress</span>
+              <h2 class="display-h2">
+                AI That Adapts to
+                <em style="font-style: italic; color: var(--teal)">You</em>
+              </h2>
+              <p class="lead">
+                Our adaptive learning engine tracks your strengths and gaps,
+                serving up the right content at exactly the right moment.
+              </p>
+              <ul class="feature-check-list">
+                <li>
+                  <div class="fc-icon">✓</div>
+                  Personalized learning paths based on your goals
+                </li>
+                <li>
+                  <div class="fc-icon">✓</div>
+                  Real-time progress dashboards & analytics
+                </li>
+                <li>
+                  <div class="fc-icon">✓</div>
+                  Smart recommendations powered by AI
+                </li>
+                <li>
+                  <div class="fc-icon">✓</div>
+                  Spaced-repetition for maximum retention
+                </li>
+              </ul>
+              <br />
+              <a href="features.html" class="btn btn-dark"
+                >Explore Features →</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COURSES PREVIEW -->
+      <section class="section">
+        <div class="container">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-end;
+              margin-bottom: 2.5rem;
+              flex-wrap: wrap;
+              gap: 1rem;
+            "
+          >
+            <div>
+              <!-- <span class="section-tag">Popular right now</span> -->
+              <h2 class="display-h2">Top Courses This Month</h2>
+            </div>
+            <a href="courses.html" class="btn btn-outline"
+              >View All Courses →</a
+            >
+          </div>
+          <div class="grid-3">
+            <div class="course-card animate">
+              <div
+                class="course-thumb"
+                style="background: linear-gradient(135deg, #0f1117, #2d3748)"
+              >
+                🐍
+              </div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span class="course-tag-pill">Python</span
+                  ><span class="course-rating">★ 4.9</span>
+                </div>
+                <div class="course-title">Python for Data Science & AI</div>
+                <div class="course-author">Dr. Sarah Chen · 48 lessons</div>
+                <div class="course-footer">
+                  <span class="course-price">$89</span>
+                  <span class="course-students">24,310 students</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card animate delay-1">
+              <div
+                class="course-thumb"
+                style="background: linear-gradient(135deg, #1e3a5f, #2d7d9a)"
+              >
+                ☁️
+              </div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span
+                    class="course-tag-pill"
+                    style="background: var(--teal-soft); color: var(--teal)"
+                    >Cloud</span
+                  ><span class="course-rating">★ 4.8</span>
+                </div>
+                <div class="course-title">AWS Solutions Architect — 2026</div>
+                <div class="course-author">Mark Rivera · 62 lessons</div>
+                <div class="course-footer">
+                  <span class="course-price">$119</span>
+                  <span class="course-students">18,740 students</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card animate delay-2">
+              <div
+                class="course-thumb"
+                style="background: linear-gradient(135deg, #1a1a2e, #e94560)"
+              >
+                🎨
+              </div>
+              <div class="course-body">
+                <div class="course-meta">
+                  <span
+                    class="course-tag-pill"
+                    style="background: var(--gold-soft); color: var(--gold)"
+                    >Design</span
+                  ><span class="course-rating">★ 4.9</span>
+                </div>
+                <div class="course-title">UI/UX Design Bootcamp</div>
+                <div class="course-author">Priya Sharma · 55 lessons</div>
+                <div class="course-footer">
+                  <span class="course-price">$99</span>
+                  <span class="course-students">31,200 students</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section testimonials-bg">
+        <div class="container">
+          <div class="section-center" style="margin-bottom: 3rem">
+            <!-- <span
+              class="section-tag"
+              style="background: rgba(232, 80, 42, 0.2); color: #ff8a6e"
+              >Student Stories</span> -->
+            <h2 class="display-h2" style="color: #fff; margin-top: 0.5rem">
+              What Our Learners Say
+            </h2>
+          </div>
+          <div class="grid-3">
+            <div class="testimonial-card animate">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "NexLearn completely changed my career. Within 6 months of the
+                AWS course, I landed a cloud architect role with a 40% salary
+                bump."
+              </p>
+              <div class="testimonial-author">
+                <div
+                  class="testimonial-avatar"
+                  style="background: var(--accent)"
+                >
+                  JK
+                </div>
+                <div>
+                  <div class="testimonial-name">Abirami R</div>
+                  <div class="testimonial-role">
+                    Cloud Architect @ Accenture
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card animate delay-1">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "The AI-powered recommendations are spot on. I never feel lost —
+                the platform always knows exactly what I need to learn next."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background: var(--teal)">
+                  LP
+                </div>
+                <div>
+                  <div class="testimonial-name">Ravichandran</div>
+                  <div class="testimonial-role">Data Scientist @ IBM</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card animate delay-2">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Best investment I've made in myself. The UI/UX bootcamp gave me
+                a portfolio that landed me freelance clients immediately."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background: var(--gold)">
+                  MR
+                </div>
+                <div>
+                  <div class="testimonial-name">Vijay</div>
+                  <div class="testimonial-role">Freelance UX Designer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BANNER -->
+      <section class="section section-center">
+        <div class="cta-banner animate">
+          <span class="section-tag">Ready to begin?</span>
+          <h2 class="display-h2">Start Your Learning Journey Today</h2>
+          <p class="lead">
+            Join 120,000+ learners who are advancing their careers with
+            NexLearn. First 7 days free — no credit card required.
+          </p>
+          <div
+            style="
+              display: flex;
+              gap: 1rem;
+              justify-content: center;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="signup.html" class="btn btn-primary btn-lg"
+              >Create Free Account →</a
+            >
+            <a href="contact.html" class="btn btn-outline btn-lg"
+              >Talk to Sales</a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- /page -->
+
+    <div id="footer-root"></div>
+    <script src="assets/shared.js"></script>
+  </body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — NexLearn</title>
+    <link rel="stylesheet" href="assets/shared.css" />
+    <style>
+      .about-hero {
+        padding: 5rem 2rem 4rem;
+        text-align: center;
+        background: var(--ink);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .about-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 60% at 50% -10%,
+          rgba(232, 80, 42, 0.2) 0%,
+          transparent 70%
+        );
+      }
+      .about-hero > * {
+        position: relative;
+        z-index: 1;
+      }
+      .about-hero .section-tag {
+        background: rgba(232, 80, 42, 0.2);
+        color: #ff9b80;
+      }
+      .about-hero h1 {
+        color: #fff;
+        max-width: 700px;
+        margin: 0.75rem auto 1rem;
+      }
+      .about-hero .lead {
+        color: rgba(255, 255, 255, 0.65);
+        margin: 0 auto;
+      }
+
+      /* Mission */
+      .mission-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .mission-text .display-h2 {
+        margin-bottom: 1rem;
+      }
+      .mission-text .lead {
+        margin-bottom: 2rem;
+      }
+      .mission-values {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .value-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .value-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+      .value-text h4 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+      }
+      .value-text p {
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+        line-height: 1.5;
+      }
+      .mission-visual {
+        background: var(--ink);
+        border-radius: var(--radius-lg);
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        position: relative;
+        overflow: hidden;
+        padding: 2.5rem;
+      }
+      .mission-visual::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        right: -20%;
+        width: 60%;
+        height: 60%;
+        background: var(--accent);
+        border-radius: 50%;
+        opacity: 0.1;
+      }
+      .mission-big-text {
+        font-family: var(--font-display);
+        font-size: 5rem;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1;
+        position: relative;
+        z-index: 1;
+      }
+      .mission-caption {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Team */
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .team-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        transition: var(--transition);
+      }
+      .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+      .team-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 900;
+        color: #fff;
+        font-family: var(--font-display);
+      }
+      .team-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .team-role {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        margin-top: 0.25rem;
+      }
+      .team-bio {
+        font-size: 0.83rem;
+        color: var(--ink-muted);
+        margin-top: 0.75rem;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 900px) {
+        .mission-grid {
+          grid-template-columns: 1fr;
+        }
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 550px) {
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-root"></div>
+    <div id="toast"></div>
+
+    <div class="page">
+      <!-- HERO -->
+      <div class="about-hero">
+        <span class="section-tag">Our story</span>
+        <h1 class="display-h1">
+          We Believe Everyone<br />Deserves to
+          <em style="font-style: italic; color: var(--accent)">Grow</em>
+        </h1>
+        <p class="lead">
+          NexLearn was founded in 2022 with a single mission: make world-class
+          education accessible, engaging, and measurable for everyone on the
+          planet.
+        </p>
+      </div>
+
+      <!-- MISSION -->
+      <section class="section">
+        <div class="container">
+          <div class="mission-grid">
+            <div class="mission-text animate">
+              <span class="section-tag">Our mission</span>
+              <h2 class="display-h2">Reimagining How the World Learns</h2>
+              <p class="lead">
+                We started NexLearn because we saw a gap: online learning was
+                either too passive, too expensive, or too disconnected from
+                real-world outcomes. We built the platform we always wished
+                existed.
+              </p>
+              <div class="mission-values">
+                <div class="value-item">
+                  <div
+                    class="value-icon"
+                    style="background: var(--accent-soft); color: var(--accent)"
+                  >
+                    🎯
+                  </div>
+                  <div class="value-text">
+                    <h4>Outcome-Focused</h4>
+                    <p>
+                      Every feature is designed around one question: does this
+                      help learners get better results?
+                    </p>
+                  </div>
+                </div>
+                <div class="value-item">
+                  <div
+                    class="value-icon"
+                    style="background: var(--teal-soft); color: var(--teal)"
+                  >
+                    🌍
+                  </div>
+                  <div class="value-text">
+                    <h4>Radically Accessible</h4>
+                    <p>
+                      We offer free access to core content because education
+                      shouldn't be a luxury.
+                    </p>
+                  </div>
+                </div>
+                <div class="value-item">
+                  <div
+                    class="value-icon"
+                    style="background: var(--gold-soft); color: var(--gold)"
+                  >
+                    🤝
+                  </div>
+                  <div class="value-text">
+                    <h4>Community-Powered</h4>
+                    <p>
+                      Learning is social. We build features that connect
+                      learners and instructors meaningfully.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mission-visual animate delay-1">
+              <div class="mission-big-text">2026</div>
+              <div
+                class="mission-caption"
+                style="color: rgba(255, 255, 255, 0.4)"
+              >
+                Founded 2022 · Growing fast
+              </div>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 0.75rem;
+                  margin-top: 1.5rem;
+                  width: 100%;
+                  position: relative;
+                  z-index: 1;
+                "
+              >
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 10px;
+                    padding: 1rem;
+                    text-align: center;
+                  "
+                >
+                  <div
+                    style="
+                      font-family: var(--font-display);
+                      font-size: 1.6rem;
+                      font-weight: 900;
+                      color: #fff;
+                    "
+                  >
+                    120K+
+                  </div>
+                  <div
+                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.4)"
+                  >
+                    Learners
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 10px;
+                    padding: 1rem;
+                    text-align: center;
+                  "
+                >
+                  <div
+                    style="
+                      font-family: var(--font-display);
+                      font-size: 1.6rem;
+                      font-weight: 900;
+                      color: #fff;
+                    "
+                  >
+                    850+
+                  </div>
+                  <div
+                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.4)"
+                  >
+                    Courses
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 10px;
+                    padding: 1rem;
+                    text-align: center;
+                  "
+                >
+                  <div
+                    style="
+                      font-family: var(--font-display);
+                      font-size: 1.6rem;
+                      font-weight: 900;
+                      color: #fff;
+                    "
+                  >
+                    45+
+                  </div>
+                  <div
+                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.4)"
+                  >
+                    Countries
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    border-radius: 10px;
+                    padding: 1rem;
+                    text-align: center;
+                  "
+                >
+                  <div
+                    style="
+                      font-family: var(--font-display);
+                      font-size: 1.6rem;
+                      font-weight: 900;
+                      color: #fff;
+                    "
+                  >
+                    4.9★
+                  </div>
+                  <div
+                    style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.4)"
+                  >
+                    Rating
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section
+        class="section section-center"
+        style="background: var(--paper-warm)"
+      >
+        <div class="container">
+          <span class="section-tag">The people behind it</span>
+          <h2 class="display-h2" style="margin-bottom: 3rem">Meet Our Team</h2>
+          <div class="team-grid">
+            <div class="team-card animate">
+              <div class="team-avatar" style="background: var(--accent)">
+                AR
+              </div>
+              <div class="team-name">Abirami Ravichandran</div>
+              <div class="team-role">CEO & Co-Founder</div>
+              <div class="team-bio">
+                Former head of education tech at Google. Passionate about
+                bridging the skills gap.
+              </div>
+            </div>
+            <div class="team-card animate delay-1">
+              <div class="team-avatar" style="background: var(--teal)">ST</div>
+              <div class="team-name">Smita Thomas</div>
+              <div class="team-role">CTO & Co-Founder</div>
+              <div class="team-bio">
+                Built AI systems at DeepMind. Leading our adaptive learning
+                technology.
+              </div>
+            </div>
+            <div class="team-card animate delay-2">
+              <div class="team-avatar" style="background: var(--gold)">KM</div>
+              <div class="team-name">Kabrina Margrat</div>
+              <div class="team-role">Head of Design</div>
+              <div class="team-bio">
+                10 years at Figma. Crafting experiences that learners love to
+                use every day.
+              </div>
+            </div>
+            <div class="team-card animate delay-3">
+              <div class="team-avatar" style="background: #7c3aed">KM</div>
+              <div class="team-name">Kiruthika Murugan</div>
+              <div class="team-role">Head of Content</div>
+              <div class="team-bio">
+                Published educator and former MIT lecturer. Curates our
+                instructor network.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section section-center">
+        <div class="animate">
+          <span class="section-tag">Join us</span>
+          <h2 class="display-h2" style="margin-bottom: 1rem">
+            Be Part of the Learning Revolution
+          </h2>
+          <p class="lead" style="margin: 0 auto 2rem">
+            Whether you're here to learn, teach, or partner — we'd love to have
+            you.
+          </p>
+          <div
+            style="
+              display: flex;
+              gap: 1rem;
+              justify-content: center;
+              flex-wrap: wrap;
+            "
+          >
+            <a href="signup.html" class="btn btn-primary btn-lg"
+              >Start Learning Free</a
+            >
+            <a href="contact.html" class="btn btn-outline btn-lg"
+              >Get in Touch</a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="footer-root"></div>
+    <script src="assets/shared.js"></script>
+  </body>
+</html>
