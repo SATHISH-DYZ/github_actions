@@ -1,4 +1,4 @@
-name: NextLearn CI/CD
+name: Deploy Static Site
 
 on:
   push:
@@ -6,27 +6,15 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Next.js app
-        run: |
-          npm run build
-          npm run export
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./out   # ✅ correct for Next.js export
+          publish_dir: ./   # ✅ root folder (your HTML files)
